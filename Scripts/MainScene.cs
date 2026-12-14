@@ -222,6 +222,11 @@ public partial class MainScene : Node
             CurrentRoutineName = name;
             return;
         }
+        if (FaceCaptureRoutines.TryStart(this, name, time))
+        {
+            CurrentRoutineName = name;
+            return;
+        }
         switch (name)
         {
             case "gazetutorial":

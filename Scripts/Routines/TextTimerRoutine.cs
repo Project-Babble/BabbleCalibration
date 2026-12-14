@@ -11,6 +11,7 @@ public class TextTimerRoutine : RoutineBase
 
     private bool _finished;
     private bool _playSounds;
+    private int _countdownFrom;
     public override bool PlaySounds => _playSounds;
 
     public override void Initialize(IBackend backend, Dictionary args = null)
@@ -31,6 +32,8 @@ public class TextTimerRoutine : RoutineBase
                 transform = value.AsTransform3D();
             if (args.TryGetValue("time", out value) && value.VariantType is Variant.Type.Float)
                 time = value.AsSingle();
+            if (args.TryGetValue("countdownFrom", out value) && value.VariantType is Variant.Type.Int)
+                _countdownFrom = value.AsInt32();
             if (args.TryGetValue("sounds", out value) && value.VariantType is Variant.Type.Bool)
                 _playSounds = value.AsBool();
             
@@ -55,8 +58,6 @@ public class TextTimerRoutine : RoutineBase
 
     private void UpdateText()
     {
-        var timerTime = Mathf.FloorToInt(Interface.Timer.TimeLeft).ToString();
-        var text = string.Format(Text, timerTime);
-        Interface.Label.Text = text;
+        Interface.Label.Text = string.Format(Text, RoutineHelpers.CountdownText(Interface.Timer.TimeLeft, _countdownFrom));
     }
 }
