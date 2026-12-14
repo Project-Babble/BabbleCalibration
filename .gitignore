@@ -21,3 +21,7 @@ mono_crash.*.json
 
 .export/
 /.vs
+/.build
+
+# Temporary copies Godot makes of loaded GDExtension libraries
+addons/godot-openvr/bin/**/~*
